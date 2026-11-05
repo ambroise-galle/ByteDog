@@ -1,45 +1,50 @@
-# ByteDog - An Ultra Low-Cost Robot Dog
+# ByteDog
 
-ByteDog is an open-source project aimed at making robotics accessible to everyone through a low-cost, easy-to-assemble, and programmable quadruped robot.
+A low-cost quadruped robot: 3D-printed body, 8 SG90 servos (2 per leg) and an ESP32. All parts come from AliExpress.
 
-<div style="display: flex; gap: 10px; align-items: center;">
-    <img src="images/1.jpeg" alt="ByteDog" width="200">
-    <img src="3d/Final.png" alt="ByteDog" width="200">
-</div>
+<img src="images/3.jpeg" alt="ByteDog" width="500">
 
-## 🚀 Objective
-The goal of ByteDog is to provide a simple and affordable platform for experimenting with quadruped robotics without breaking the bank.
+| CAD model | Assembled |
+|---|---|
+| <img src="3d/Final.png" alt="CAD" width="250"> | <img src="images/1.jpeg" alt="Assembled" width="250"> |
 
-## 🛠️ Required Materials (BOM)
-All components were purchased at very low cost from AliExpress:
+<img src="images/2.jpeg" alt="Leg detail" width="500">
 
-- **Microcontroller**: ESP32 DevKit
-- **Servomotors**: 8x SG90
-- **Voltage Converter**: LM2596 Module
-- **Charging Module**: TP4056 (for Li-ion battery)
-- **Battery**: A Li-ion cell or 2S LiPo pack
-- **Wiring**: Dupont wires and soldering
-- **Chassis and Legs**: 3D-printed parts
-- **Screws & Spacers**
+Two servos per leg: one at the hip, one at the knee.
 
-## 🔧 Assembly
-1. **Print the parts**: Download and print the STL files.
-2. **Install the servomotors**: Attach all 8 servos to the chassis.
-3. **Wiring**: Connect the servos to the ESP32 using a breadboard or PCB.
-4. **Power Supply**: Add the battery and voltage regulator.
-5. **Test the movements**: Flash the firmware and check the first steps.
+## Parts
 
-## 💾 Code Installation
-1. Install PlatformIO or Arduino IDE.
-2. Download the firmware from this repository.
-3. Flash the code onto the ESP32 via USB.
-4. Adjust servo parameters if necessary.
+| Part | Qty |
+|---|---|
+| ESP32 DevKit | 1 |
+| SG90 servo | 8 |
+| LM2596 step-down converter | 1 |
+| TP4056 charging module (Li-ion) | 1 |
+| Li-ion cell or 2S LiPo | 1 |
+| Dupont wires, screws, spacers | - |
+| 3D-printed parts (`3d/`) | see below |
 
-## 🔮 Next
-1. Interface with Blender to add animations.
-2. Over charge the motors to increase load capacity.
-3. Add new comunication protocol for instant control.
----
+## 3D files
 
-ByteDog is open-source licensed. Experiment, improve, and have fun! 🐶🤖
+| File | Print |
+|---|---|
+| `3d/ByteDog_.stl` | 1 (body) |
+| `3d/ByteDog_Leg_L.stl` | 2 |
+| `3d/ByteDog_Leg_R.stl` | 2 |
+| `3d/ByteDog_Foot.stl` | 4 |
 
+## Assembly
+
+1. Print the parts.
+2. Mount the 8 servos on the body and legs.
+3. Wire the servos to the ESP32 (breadboard or perfboard).
+4. Add the battery, charging module and step-down converter (servos at 5 V).
+5. Flash the ESP32 with PlatformIO or the Arduino IDE.
+
+The firmware is not in this repository yet.
+
+## Next steps
+
+- Drive the walk cycles from animations made in Blender.
+- Run the servos at a higher voltage for more torque.
+- Add a low-latency control link (real-time remote control).
